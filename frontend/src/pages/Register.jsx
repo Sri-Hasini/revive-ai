@@ -1,8 +1,11 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { api, setSession } from "../lib/api";
 import React, { useState } from "react";
 import "./Register.css";
 
 function Register() {
+  const navigate = useNavigate();
+  const [loading,setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [message, setMessage] = useState("");
@@ -27,27 +30,17 @@ function Register() {
     setMessage("");
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-
-    if (formData.password.length < 8) {
-      setMessage("Password must contain at least 8 characters.");
-      return;
-    }
-
-    if (formData.password !== formData.confirmPassword) {
-      setMessage("Passwords do not match.");
-      return;
-    }
-
-    if (!formData.terms) {
-      setMessage("Please accept the Terms and Conditions.");
-      return;
-    }
-
-    setMessage(
-      "Registration form validated! Account creation will be enabled after backend integration."
-    );
+    if (formData.password.length < 8) {setMessage('Password must be at least 8 characters.');return;}
+    if (formData.password !== formData.confirmPassword) {setMessage('Passwords do not match.');return;}
+    if (!formData.terms) {setMessage('Please accept the Terms.');return;}
+    setMessage('');setLoading(true);
+    try {
+      const session=await api('/api/auth/register',{method:'POST',body:{name:formData.name,email:formData.email,password:formData.password}});
+      setSession(session);navigate('/dashboard');
+    } catch(err) {setMessage(err.message)}
+    finally {setLoading(false)}
   };
 
   return (
@@ -105,7 +98,7 @@ function Register() {
             </div>
 
             <div className="register-field">
-              <label>Phone Number</label>
+              <label>Phone Number (optional; stays on this form only)</label>
               <input
                 type="tel"
                 name="phone"
@@ -114,7 +107,6 @@ function Register() {
                 onChange={handleChange}
                 pattern="[0-9]{10}"
                 maxLength="10"
-                required
               />
             </div>
 

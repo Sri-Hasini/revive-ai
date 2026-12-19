@@ -1,0 +1,48 @@
+.phase-page { color: #23402f; max-width: 1200px; margin: 0 auto; }
+.phase-page * {box-sizing:border-box;}
+.phase-head {display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:25px;flex-wrap:wrap;}
+.phase-head h1 {font-size:clamp(25px,3vw,34px);margin:8px 0;color:#21452f;}
+.phase-head p,.phase-title p {color:#6a8071;margin:5px 0;font-size:14px;line-height:1.6;}
+.phase-eyebrow {font-size:12px;font-weight:800;letter-spacing:1.4px;color:#16884d;}
+.phase-pill {border-radius:999px;padding:9px 14px;background:#e7f7ed;color:#0d7f45;font-size:12px;font-weight:700;white-space:nowrap;}
+.phase-panel {background:white;border:1px solid #e0ede5;border-radius:18px;padding:clamp(17px,2.5vw,28px);margin-bottom:20px;box-shadow:0 4px 20px rgba(24,85,45,.035);min-width:0;}
+.phase-title {display:flex;align-items:center;gap:14px;margin-bottom:22px;}
+.phase-title h2 {margin:0;color:#234e33;font-size:21px;}
+.phase-step {width:42px;height:42px;display:grid;place-items:center;background:#e0f5e7;border-radius:11px;color:#108048;font-weight:800;flex-shrink:0;}
+.phase-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:14px 0;}
+.phase-page label {display:flex;flex-direction:column;gap:9px;font-size:13px;font-weight:650;color:#345743;margin-bottom:13px;min-width:0;}
+.phase-page input:not([type=file]),.phase-page textarea,.phase-page select {width:100%;min-width:0;border:1px solid #d9e8df;padding:12px 13px;background:#fff;border-radius:10px;color:#274331;font:inherit;font-weight:400;}
+.phase-page textarea {resize:vertical;}
+.phase-page input:focus,.phase-page select:focus,.phase-page textarea:focus {outline:2px solid #c3edcf;border-color:#188952;}
+.phase-page input[readonly] {background:#f3f8f4;color:#6d8073;}
+.required {color:#d15e49;}
+.phase-upload {border:2px dashed #b5d8bf;border-radius:14px;min-height:76px;background:#f2faf4;display:flex !important;align-items:center;justify-content:center;flex-direction:row!important;flex-wrap:wrap;padding:18px;cursor:pointer;text-align:center;}
+.phase-upload input {max-width:260px;}
+.phase-preview {max-width:100%;max-height:230px;object-fit:contain;border-radius:12px;border:1px solid #dbeae0;margin:6px 0 16px;display:block;}
+.phase-btn-row {display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0;}
+.phase-btn-row label {margin:0;min-width:150px;}
+.phase-button,.phase-secondary {cursor:pointer;border:0;border-radius:9px;padding:13px 19px;font:inherit;font-weight:700;font-size:14px;line-height:1.2;transition:background .15s;}
+.phase-button {color:white;background:#188952;}.phase-button:hover:not(:disabled){background:#116b3e;}
+.phase-secondary {color:#16864d;border:1px solid #8abf9d;background:white;}.phase-secondary:hover:not(:disabled){background:#eaf8ed;}
+.phase-button:disabled,.phase-secondary:disabled {opacity:.48;cursor:not-allowed;}
+.phase-subtle {color:#77887d;font-size:12px;line-height:1.65;margin:8px 0;}
+.phase-object-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0;}
+.phase-object {text-align:left;border:1px solid #dcece1;background:#fbfdfb;border-radius:10px;padding:13px;cursor:pointer;display:flex;flex-direction:column;gap:6px;}
+.phase-object span,.phase-object small {color:#6a8071;}.phase-object.selected,.phase-list-item.selected {border-color:#0f8748;background:#ecf9ef;}
+.phase-highlight {border-radius:14px;background:linear-gradient(110deg,#dff6e5,#effbef);padding:24px;margin:16px 0;color:#244b32;}
+.phase-highlight span {color:#21804a;font-size:12px;font-weight:750;letter-spacing:1px;}.phase-highlight h2 {font-size:27px;margin:8px 0;}.phase-highlight p {line-height:1.6;color:#41634a;}
+.phase-action-grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:15px 0;}
+.phase-action {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1px solid #dfebe1;border-radius:12px;padding:16px 8px;background:white;color:#32543a;cursor:pointer;text-align:center;min-width:0;}
+.phase-action span {font-size:25px;}.phase-action small {font-size:10px;color:#758a7b;line-height:1.3;}.phase-action.selected {background:#e6f7ea;border:2px solid #188952;}.phase-action:disabled {opacity:.4;cursor:not-allowed;}
+.phase-info {background:#f5faf6;border:1px solid #e1ece4;padding:19px;border-radius:12px;margin-top:16px;}.phase-info h3 {margin-top:0;}.phase-info a {color:#116f46;}
+.phase-map {height:390px;overflow:hidden;border-radius:12px;margin:18px 0;border:1px solid #c8e2d1;z-index:0;position:relative;}
+.phase-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:340px;overflow:auto;padding:2px;margin:12px 0;}
+.phase-list-item {display:flex;flex-direction:column;text-align:left;gap:5px;padding:13px;border:1px solid #dbeadd;background:#fff;border-radius:10px;cursor:pointer;min-width:0;}.phase-list-item span,.phase-list-item small {font-size:12px;color:#667c6e;overflow-wrap:anywhere;}
+.phase-list-item a {color:#188652;}
+.phase-status {border-radius:10px;margin:12px 0;padding:13px 15px;border:1px solid #cce5d5;background:#effaf3;color:#1e6640;font-size:13px;overflow-wrap:anywhere;line-height:1.5;}
+.phase-status.error {border-color:#f2cfcd;color:#a12f2e;background:#fff0ee;}.phase-status.success{border-color:#a5d7b8;background:#e2f6e9;}
+.phase-cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px;}
+.phase-card {background:white;border:1px solid #e3eee6;border-radius:14px;overflow:hidden;padding:18px;min-width:0;}.phase-card h3 {margin:8px 0;}.phase-card p {font-size:13px;color:#677e6e;line-height:1.5;}.phase-card img {width:100%;height:150px;object-fit:cover;border-radius:9px;}.phase-card small {color:#667c6c;}
+.phase-card .phase-button,.phase-card .phase-secondary{margin:8px 0 0;}
+@media(max-width:950px){.phase-action-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:650px){.phase-grid,.phase-list {grid-template-columns:1fr;}.phase-action-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.phase-panel{padding:16px;}.phase-map{height:300px;}.phase-head{display:block;}.phase-title h2{font-size:18px;}}

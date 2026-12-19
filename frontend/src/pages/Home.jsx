@@ -169,9 +169,9 @@ function Home() {
             marginBottom: "30px"
           }}>
             ReVive AI helps you rediscover the value of
-            unwanted items. Reuse, recycle, exchange and
-            contribute towards a sustainable future with
-            the power of AI.
+            unwanted items. Reuse, repair, donate, recycle or resell
+            with AI-guided decisions, local options and
+            a trackable journey from photo to action.
           </p>
 
           <div style={{

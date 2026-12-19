@@ -1,24 +1,26 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { api, setSession } from "../lib/api";
 import React, { useState } from "react";
 import "./Login.css";
 
 function Login() {
+  const navigate = useNavigate();
+  const [loading,setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-
-    if (!email || !password) {
-      setMessage("Please fill in all fields.");
-      return;
-    }
-
-    setMessage(
-      "Login form validated successfully! Backend authentication will be connected soon."
-    );
+    if (!email || !password) {setMessage('Please complete both fields.');return;}
+    setMessage(''); setLoading(true);
+    try {
+      const session = await api('/api/auth/login',{method:'POST',body:{email,password}});
+      setSession(session);
+      navigate('/dashboard');
+    } catch (err) {setMessage(err.message)}
+    finally {setLoading(false)}
   };
 
   return (
@@ -127,7 +129,7 @@ function Login() {
               </div>
 
               <button type="submit" className="login-submit">
-                Login to Your Account →
+                {loading ? "Signing in…" : "Login to Your Account →"}
               </button>
 
               {message && (
@@ -156,7 +158,7 @@ function Login() {
 </p>
 
 
-            <div className="login-footer">
+            <div className="login-footer"><strong>Sandbox demo accounts:</strong><br/>user@example.com · partner@example.com · admin@example.com<br/>Password (local demo): DemoPass123!<br/><br/>
               By continuing, you agree to use ReVive AI
               responsibly and contribute towards a sustainable future.
             </div>

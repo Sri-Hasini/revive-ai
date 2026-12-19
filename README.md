@@ -1,137 +1,141 @@
-# ReVive AI ♻️
+# ReVive AI — HackWithAditya Phase 2 (R1 + R2 implementation)
 
-### Give Your Unwanted Items a Second Life
+**Iron Minds · HWA26-D8NH · Based directly on the team's uploaded Round-1 `main` ZIP.**
 
-**ReVive AI** is a sustainability-focused web platform that helps people discover better ways to **reuse, repair, donate, exchange, and recycle** unwanted items. It combines an accessible item-listing experience with AI-assisted identification, recommendation services, organization discovery, and environmental impact tracking.
+Original project source: https://github.com/Sri-Hasini/revive-ai  
+Round-1 frontend: https://revive-ai-round1.vercel.app/  
+Note: **The old Vercel deployment will not automatically run this upgraded backend.** Run both modules locally with the instructions below before deploying them.
 
-🌐 **Live frontend:** https://revive-ai-round1.vercel.app  
-💻 **Source code:** https://github.com/Sri-Hasini/revive-ai  
-🏆 **Project stage:** HackWithAditya 2026 — Round 1 prototype
+## What this build provides
 
-> **Demo note:** The deployed Vercel site hosts the React frontend. Smart Tools API features require the separate FastAPI backend and are **not available on the public website** until that backend is deployed and configured. Login/registration are UI prototypes; item listings are currently saved in the user's own browser.
+- Existing React/Vite landing-page design and dashboard visual system retained.
+- Category drop-down: Electronics, Furniture, Clothing, Books, Plastic, Glass, Metal, Paper, Home Essentials, Other.
+- Choose **single item** or **group photo** (Gemini may list multiple visible objects and estimated quantities).
+- Select a photo. With a real `GEMINI_API_KEY`, Gemini returns identified item(s), category, visible condition and model confidence estimate. **No fake result is returned if Gemini is unavailable**. Manual description/recommendation is available.
+- **Instant dynamic mandatory questions**: electronics (working/fault), furniture (stability/damage), clothing (wearability), books (readability), home essentials (safety). Plastic, paper, glass and metal have no extra mandatory questions. Condition is mandatory for electronics/furniture/clothing/books/home essentials, optional elsewhere.
+- Optional natural-language preference and optional selection among **Reuse, Repair, Donate, Recycle, Resale**. Rules consider suitability; an unsafe/ineligible preferred action is refused with a reason. A suitable free-text preference can influence the action.
+- Reuse guidance and linked category-appropriate repair resources.
+- Only after clicking **Use my location**, browser requests user permission. Manual latitude/longitude input also available. Radius can be 5–100 km.
+- Live **OpenStreetMap/Overpass** organizations plotted on Leaflet with individual OSM source links. Searches depend on real OSM coverage and network access. OSM categories do not guarantee that locations accept a particular item.
+- User requests pickup; organization role accepts/completes requests in **explicit fictional demo-partner mode**. External OSM requests are saved locally but **not sent** to those organizations. Completed donation gets a generated **PDF receipt** (sandbox, not a tax receipt).
+- A sandbox **resale listing** with product-specific attribute fields, asking price, city, image upload, searchable browse, in-app enquiries and seller inbox. **No payments or real-money transfers**.
+- Persistent user registration and login, PBKDF2-hashed passwords, opaque 12-hour bearer sessions, server-side access control for R1/R2 actions; roles `user`, `organisation`, `admin`. This is foundational security, **not full R4 certification**.
+- Automated backend tests and real-data evidence scripts.
 
-## The Problem
+## One-command local setup (Windows / VS Code)
 
-Usable clothing, electronics, furniture, books, and household items are often discarded because people do not know whether to repair, reuse, donate, or recycle them—or where to find suitable organizations. This contributes to unnecessary waste and missed opportunities to extend product life.
+Prerequisites: **Python 3.10+**, **Node.js 22+**, npm and working internet for first-time dependency installation and live services.
 
-## Our Solution
+1. Extract this ZIP. Open **the folder containing `start.py`** in VS Code (not the old Round-1 folder).
+2. Open **Terminal → New Terminal** and run:
 
-ReVive AI brings key sustainability actions into one interface:
+   ```powershell
+   py start.py
+   ```
 
-- **Donate or list items** with category, condition, description, pickup area, and image preview.
-- **Browse and filter listings** and track your own demo donations.
-- **Get reuse/repair/donation/recycling suggestions** using a rule-based recommendation API.
-- **Identify items from images** through an optional Gemini-powered backend service (requires a configured API key).
-- **Search for nearby organizations** through an external location-data service (requires network availability).
-- **Track recovery activity and environmental impact** using the local demo backend.
+   This creates `.env` if missing, installs backend/frontend dependencies on the first run, seeds **fictional sandbox accounts**, starts FastAPI on port 8000 and Vite on port 5173.
 
-## Features and Current Status
+3. Open **http://localhost:5173** and click **Login** or **Dashboard Demo**.
+4. Open **http://127.0.0.1:8000/docs** for API documentation.
+5. Open the repo-root `.env` and set `GEMINI_API_KEY=YOUR_OWN_KEY` (do not commit or share it). **Restart the launcher** for real photo analysis. Without it, the UI shows an honest error and lets you enter item details manually.
+6. Press **Ctrl+C** in the terminal to stop the servers.
 
-| Module | Round 1 status |
-|---|---|
-| Responsive landing page, categories and process overview | Working frontend |
-| Login and registration forms | UI + basic validation; no real authentication yet |
-| User dashboard and collapsible sidebar | Working frontend |
-| Donate Item form and image preview | Working browser demo |
-| Browse Items / My Donations | Browser-local demo storage |
-| Smart recommendations | FastAPI endpoint; tested locally |
-| Recovery transactions and impact summary | FastAPI + local SQLite demo |
-| Gemini image identification | Backend integration; requires API key and internet |
-| Organization locator | Backend integration; depends on OpenStreetMap/Overpass availability |
-| Shared item database, user accounts, and full marketplace | Future work |
+**Demo accounts — sandbox only; not for deployment with these passwords:**
 
-## Technology Stack
+| Role | Email | Password |
+|---|---|---|
+| Household | `user@example.com` | `DemoPass123!` |
+| Fictional organization | `partner@example.com` | `DemoPass123!` |
+| Admin | `admin@example.com` | `DemoPass123!` |
 
-| Layer | Technologies |
-|---|---|
-| Frontend | React, Vite, JavaScript, HTML, CSS |
-| Backend | Python, FastAPI, Uvicorn |
-| AI and recommendations | Google Gemini API (optional), rule-based recommendation engine |
-| Maps and organizations | OpenStreetMap / Overpass API |
-| Local impact tracking | SQLite |
-| Frontend demo listings | Browser `localStorage` |
-| Deployment | Vercel (frontend) |
+You may also register your own `user` account; organization/admin accounts are seeded separately to prevent self-elevation.
 
-## Project Structure
+### Manual two-terminal setup (if the launcher gives an error)
 
-```text
-revive-ai/
-├── frontend/                 # React + Vite application
-│   └── src/
-│       └── pages/            # Home, Login, Register, Dashboard, Donate, Smart Tools
-├── backend/                  # FastAPI application and supporting services
-│   ├── main.py
-│   ├── routes/
-│   ├── services/
-│   └── requirements.txt
-├── screenshots/              # README screenshots
-├── .env.example              # Example backend configuration
-└── README.md
-```
-
-## Run Locally
-
-**Prerequisites:** Node.js and Python installed.
-
-**1. Start the backend (PowerShell, from the repository root):**
+From the repository root:
 
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
-if (!(Test-Path .env)) { Copy-Item .env.example .env }
-.\.venv\Scripts\python.exe -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
+Copy-Item .env.example .env
+.\.venv\Scripts\python.exe -m backend.seed_demo
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --reload --port 8000
 ```
 
-Backend API docs: http://127.0.0.1:8000/docs
-
-**2. Start the frontend (in a second terminal):**
+In another terminal:
 
 ```powershell
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
-Open the local URL shown by Vite (usually http://localhost:5173).
+Frontend API environment variable is `VITE_API_BASE_URL=http://127.0.0.1:8000` (see `frontend/.env.example`). If deployed, use an actual public HTTPS FastAPI URL; localhost will **not** work from the public Vercel website. For deployments, update the backend CORS allowlist for your exact frontend URL and protect uploaded images and authentication appropriately.
 
-**3. Explore the prototype:**
+## MC-2 demonstration (R1 + R2)
 
-Open **Dashboard Demo** from the homepage. Try **Donate Item**, **Browse Items**, **My Donations**, and **Smart Tools**. Recommendations and tracking require the local FastAPI server to remain running.
+1. **User login** → Smart Revive.
+2. Choose `Electronics`, `single`, and upload a phone photo (Gemini configured). It identifies item, category and *visually estimated* condition. Answer working/fault questions.
+3. Add optional preference such as `Resale`, click **Get my best options**, and see the recommendation and explanation. If the item has a battery fault, repair/recycling may be safer than resale.
+4. Repeat with a group photo. Select each identified object to evaluate it separately.
+5. For a `Repair`/`Donate`/`Recycle` action, click **Ask permission to use my location**, set radius, click **Search nearby organizations** and select OSM places on the real map. For no location permission, manually enter GPS coordinates.
+6. Click **Run full pickup demo with test partner** with a city/area. Log out.
+7. **Organization login** `partner@example.com` → **Organization Inbox** → Accept → Complete. Log out.
+8. **User login** → **My Pickups** → Download receipt PDF for completed donations.
+9. For **Resale**, list a usable product with category-specific fields; open **Browse Items** and send in-app enquiry using a *different* demo household account.
 
-### Optional Gemini Setup
+## Requirements evidence — don't overclaim
 
-Add a valid `GEMINI_API_KEY` to the **root `.env`** file to enable image identification. Never commit `.env` or publish an API key. The Gemini service also requires internet access and account/API quota.
+| Requirement | Status in this ZIP | Still required for verified marks |
+|---|---|---|
+| R1 photo finds category and visible condition | **Implemented through real Gemini API when configured** | Check in your environment with actual images. Visual condition isn't internal working status. |
+| R1 four choices with reasons, guides | **Implemented as explainable rules with extra Resale** | Verify recommendation quality with real test examples. |
+| R1 ≥80% on 100 images | **Evaluation script supplied** | Supply **100 actual labeled images**, run script, report measured result. No accuracy number is invented. |
+| R2 ≥30 repair/NGO/recycler map locations curated with sources | **Live OSM map and source links implemented** | Export candidates and *verify at least 30*; some locations may have fewer than 30 results. |
+| R2 request + organization acceptance | **Functional for fictional sandbox organization** | Onboard any real organizations before calling it a live real-world partnership. |
+| R2 completed-donation PDF | **Implemented + backend-tested** | Demonstrate PDF download in browser. |
+| R2 ≥80% of test pickups accepted within 2 h | **Simulated API test script supplied** | Run, retain CSV, label as simulation; does not prove real partner responsiveness. |
+| R3 impact and rewards | **Not complete** | Later MC-3. |
+| R4 full protection/rate limiting/audit dashboard | **Partial foundation** | Add endpoint rate limits, full audit interface and security tests at MC-3. |
+| R5 accessibility/multilingual | **Not complete** | Later MC-4. |
+| NFR latency <3 seconds, 60% coverage, E2E | **Tests and latency script included** | Benchmark actual Gemini latency; meet full coverage and frontend E2E by MC-4. |
 
-## Screenshots
+### Evidence commands
 
-### 1. Homepage
+```powershell
+# From root, with installed backend dependencies:
+py -m pytest -q tests
+py -m backend.scripts.simulate_pickups
+py -m backend.scripts.export_organizations 16.989 82.247 50000
+# Put 100 real photos under evidence/photos and complete labels before running:
+py -m backend.scripts.evaluate_images evidence/100_images.csv
+```
 
-![ReVive AI homepage](screenshots/01-homepage.png)
+Copy `evidence/100_images_TEMPLATE.csv` to `evidence/100_images.csv`, then replace the example with **100 or more** file paths and correct labels. The export tool writes OSM **candidates**, not verified partners; verify names, category suitability and source URLs yourselves.
 
-### 2. Explore Categories
+## Code architecture
 
-![Explore categories](screenshots/02-explore-categories.png)
+See [ARCHITECTURE.md](ARCHITECTURE.md). Main folders:
 
-### 3. How ReVive AI Works
+- `frontend/src/pages/Home.jsx` – preserved team landing page; `Dashboard.jsx` – improved unified dashboard.
+- `frontend/src/components/ReviveWorkbench.jsx` – category / group photo / questions / recommendation / locator / resale flow.
+- `frontend/src/components/Marketplace.jsx`, `PickupPanel.jsx` – resale browsing and sandbox acceptance UI.
+- `frontend/src/lib/api.js` – shared API helper and session handling.
+- `backend/services/vision.py` – real Gemini photo recognition.
+- `backend/services/phase2_recommender.py` – dynamic questions and transparent action rules.
+- `backend/services/organization_service.py` – actual OSM locations with attribution.
+- `backend/routes/` – auth, items, AI, decisions, organizations, pickups, marketplace, media.
+- `backend/db.py`, `backend/security.py`, `backend/seed_demo.py` – local accounts and persistence.
+- `tests/test_phase2.py` – request/role/receipt/resale tests.
 
-![How ReVive AI works](screenshots/03-how-it-works.png)
+## Important limitations & safe use
 
-### 4. User Dashboard
+- The hackathon rules prohibit real payments and real personal data. **All listings, locations and partner transactions in the demonstration must use fictional account information and simulated prices; do not expose real people's contact details.**
+- Images uploaded for marketplace listings are served as public local static files in this demo. Before a public deployment, add privacy/security measures, file cleanup and proper auth, plus production-grade session cookies, HTTPS and rate limiting.
+- Real-world organizations from OSM are potential locations only. No pickup message has been sent to them.
+- Gemini requires an API key, internet, free-tier availability and can return uncertain or incorrect results. The 80% and <3s benchmarks must be **measured**, not assumed.
+- Do not upload `.env`, session databases, `node_modules`, `.venv` or real test users' private photos to GitHub.
 
-![ReVive AI dashboard](screenshots/04-user-dashboard.png)
+## Team credit
 
-### 5. Donate an Item
-
-![Donate an item form](screenshots/05-donate-item.png)
-
-## Next Steps
-
-- Connect authentication to persistent user accounts.
-- Store listings and uploaded images in a shared backend/database.
-- Deploy and secure the FastAPI backend, then connect the public Vercel frontend to it.
-- Improve AI-based item condition analysis and personalized recommendations.
-- Complete item requests, profiles, and notifications.
-
-## Project Goal
-
-**Reuse more. Waste less. Revive the future.** 🌱
+This Phase-2 source reuses the team-owned Round-1 React layout and existing Python FastAPI, rule-based recommender and OSM modules, with integrated R1/R2 extensions. Each team member should review and be able to explain the code they present, as required by the HackWithAditya rules.
