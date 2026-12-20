@@ -1,0 +1,11 @@
+pickup_id,mode,accepted,seconds_to_accept,under_2_hours
+1,sandbox_test_partner,True,0.008,True
+2,sandbox_test_partner,True,0.006,True
+3,sandbox_test_partner,True,0.005,True
+4,sandbox_test_partner,True,0.005,True
+5,sandbox_test_partner,True,0.007,True
+6,sandbox_test_partner,True,0.006,True
+7,sandbox_test_partner,True,0.006,True
+8,sandbox_test_partner,True,0.006,True
+9,sandbox_test_partner,True,0.006,True
+10,sandbox_test_partner,True,0.005,True

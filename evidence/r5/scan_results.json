@@ -1,0 +1,182 @@
+[
+  {
+    "screen": "onboarding-en",
+    "dimensions": {
+      "width": 360,
+      "scroll": 360,
+      "body": 360
+    },
+    "violations": []
+  },
+  {
+    "screen": "home-te",
+    "dimensions": {
+      "width": 360,
+      "scroll": 360,
+      "body": 360
+    },
+    "violations": []
+  },
+  {
+    "screen": "login-te",
+    "dimensions": {
+      "width": 360,
+      "scroll": 360,
+      "body": 360
+    },
+    "violations": []
+  },
+  {
+    "screen": "register-te",
+    "dimensions": {
+      "width": 360,
+      "scroll": 360,
+      "body": 360
+    },
+    "violations": []
+  },
+  {
+    "screen": "dashboard-te",
+    "dimensions": {
+      "width": 360,
+      "scroll": 360,
+      "body": 360
+    },
+    "violations": []
+  },
+  {
+    "screen": "smart-before-te",
+    "dimensions": {
+      "width": 360,
+      "scroll": 360,
+      "body": 360
+    },
+    "violations": []
+  },
+  {
+    "screen": "recommendation-te",
+    "dimensions": {
+      "width": 360,
+      "scroll": 360,
+      "body": 360
+    },
+    "violations": []
+  },
+  {
+    "screen": "recommendation-hi",
+    "dimensions": {
+      "width": 360,
+      "scroll": 360,
+      "body": 360
+    },
+    "violations": []
+  },
+  {
+    "screen": "impact-en",
+    "dimensions": {
+      "width": 360,
+      "scroll": 360,
+      "body": 360
+    },
+    "violations": []
+  },
+  {
+    "screen": "impact-hi",
+    "dimensions": {
+      "width": 360,
+      "scroll": 360,
+      "body": 360
+    },
+    "violations": []
+  },
+  {
+    "screen": "onboarding-replay-hi",
+    "dimensions": {
+      "width": 360,
+      "scroll": 360,
+      "body": 360
+    },
+    "violations": []
+  },
+  {
+    "screen": "leaderboard-en",
+    "dimensions": {
+      "width": 360,
+      "scroll": 360,
+      "body": 360
+    },
+    "violations": []
+  },
+  {
+    "screen": "reports-en",
+    "dimensions": {
+      "width": 360,
+      "scroll": 360,
+      "body": 360
+    },
+    "violations": []
+  },
+  {
+    "screen": "marketplace-en",
+    "dimensions": {
+      "width": 360,
+      "scroll": 360,
+      "body": 360
+    },
+    "violations": []
+  },
+  {
+    "screen": "pickups-en",
+    "dimensions": {
+      "width": 360,
+      "scroll": 360,
+      "body": 360
+    },
+    "violations": []
+  },
+  {
+    "screen": "profile-en",
+    "dimensions": {
+      "width": 360,
+      "scroll": 360,
+      "body": 360
+    },
+    "violations": []
+  },
+  {
+    "screen": "donation-hi",
+    "dimensions": {
+      "width": 360,
+      "scroll": 360,
+      "body": 360
+    },
+    "violations": []
+  },
+  {
+    "screen": "pickup-request-hi",
+    "dimensions": {
+      "width": 360,
+      "scroll": 360,
+      "body": 360
+    },
+    "violations": []
+  },
+  {
+    "screen": "resale-hi",
+    "dimensions": {
+      "width": 360,
+      "scroll": 360,
+      "body": 360
+    },
+    "violations": []
+  },
+  {
+    "screen": "organization-te",
+    "dimensions": {
+      "width": 360,
+      "scroll": 360,
+      "body": 360
+    },
+    "violations": []
+  }
+]

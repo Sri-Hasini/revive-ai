@@ -9,3 +9,8 @@
 !.env.example
 backend/data/
 *.sqlite3
+
+.pytest_cache/
+
+.coverage
+/result.json

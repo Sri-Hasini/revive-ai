@@ -1,4 +1,4 @@
-
+import { useLanguage } from "../lib/i18n";
 import React from "react";
 
 const linkStyle = {
@@ -52,7 +52,7 @@ const footerLinkStyle = {
   fontSize: "15px"
 };
 
-function Home() {
+function Home() {const { t, language, speak, voiceEnabled } = useLanguage();
   return (
     <div id="top" style={{
       fontFamily: "Arial, sans-serif",
@@ -80,8 +80,8 @@ function Home() {
           color: "#218c58",
           margin: 0,
           fontSize: "27px"
-        }}>
-          ReVive AI ♻
+        }}>{t("ReVive AI ♻")}
+
         </h2>
 
         <div style={{
@@ -90,15 +90,15 @@ function Home() {
           alignItems: "center",
           flexWrap: "wrap"
         }}>
-          <a href="#top" style={linkStyle}>Home</a>
-          <a href="#explore" style={linkStyle}>Explore</a>
-          <a href="#how-it-works" style={linkStyle}>How It Works</a>
-          <a href="#about" style={linkStyle}>About</a>
+          <a href="#top" style={linkStyle}>{t("Home")}</a>
+          <a href="#explore" style={linkStyle}>{t("Explore")}</a>
+          <a href="#how-it-works" style={linkStyle}>{t("How It Works")}</a>
+          <a href="#about" style={linkStyle}>{t("About")}</a>
           <a
             href="/dashboard"
-            style={{ ...linkStyle, color: "#218c58", fontWeight: "700" }}
-          >
-            Dashboard Demo
+            style={{ ...linkStyle, color: "#218c58", fontWeight: "700" }}>{t("Dashboard Demo")}
+
+
           </a>
         </div>
 
@@ -107,23 +107,24 @@ function Home() {
           gap: "12px"
         }}>
           <button
-          className="nav-login-btn"
-          onClick={() => window.location.href = "/login"}
-          >
-            Login
+            className="nav-login-btn"
+            onClick={() => window.location.href = "/login"}>{t("Login")}
+
+
           </button>
 
           <button
             className="nav-getstarted-btn"
-            onClick={() => window.location.href = "/register"}
-          >
-            Get Started
+            onClick={() => window.location.href = "/register"}>{t("Get Started")}
+
+
           </button>
         </div>
 
       </nav>
 
       {/* Hero Section */}
+      <main>
       <section style={{
         padding: "65px 7%",
         display: "flex",
@@ -146,8 +147,8 @@ function Home() {
             fontWeight: "bold",
             letterSpacing: "2px",
             fontSize: "14px"
-          }}>
-            ♻ SUSTAINABLE LIVING, SMARTER FUTURE
+          }}>{t("♻ SUSTAINABLE LIVING, SMARTER FUTURE")}
+
           </p>
 
           <h1 style={{
@@ -155,10 +156,10 @@ function Home() {
             lineHeight: "1.15",
             margin: "20px 0",
             color: "#203b2c"
-          }}>
-            Give Your Unwanted Items
+          }}>{t("Give Your Unwanted Items")}
+
             <span style={{ color: "#269b60" }}>
-              {" "}A Second Life.
+              {" "}{t("A Second Life.")}
             </span>
           </h1>
 
@@ -167,11 +168,11 @@ function Home() {
             lineHeight: "1.8",
             color: "#68776c",
             marginBottom: "30px"
-          }}>
-            ReVive AI helps you rediscover the value of
-            unwanted items. Reuse, recycle, exchange and
-            contribute towards a sustainable future with
-            the power of AI.
+          }}>{t("ReVive AI helps you rediscover the value of unwanted items. Reuse, repair, donate, recycle or resell with AI-guided decisions, local options and a trackable journey from photo to action.")}
+
+
+
+
           </p>
 
           <div style={{
@@ -181,20 +182,20 @@ function Home() {
           }}>
             <button
               style={heroButtonStyle}
-              onClick={() => window.location.href = "/dashboard?section=browse"}
-            >
-              Explore Items →
+              onClick={() => window.location.href = "/dashboard?section=browse"}>{t("Explore Items →")}
+
+
             </button>
 
             
 <button
-  style={secondaryButtonStyle}
-  onClick={() =>
-    window.location.href = "/dashboard?section=donate"
-  }
->
-  List an Item
-</button>
+              style={secondaryButtonStyle}
+              onClick={() =>
+              window.location.href = "/dashboard?section=donate"
+              }>{t("List an Item")}
+
+
+            </button>
 
           </div>
 
@@ -232,22 +233,22 @@ function Home() {
           color: "#218c58",
           fontWeight: "bold",
           letterSpacing: "2px"
-        }}>
-          DISCOVER AND REVIVE
+        }}>{t("DISCOVER AND REVIVE")}
+
         </p>
 
         <h2 style={{
           fontSize: "36px",
           color: "#203b2c"
-        }}>
-          Explore Categories
+        }}>{t("Explore Categories")}
+
         </h2>
 
         <p style={{
           color: "#68776c",
           fontSize: "17px"
-        }}>
-          Find new possibilities in things you no longer need.
+        }}>{t("Find new possibilities in things you no longer need.")}
+
         </p>
 
         <div style={{
@@ -257,26 +258,26 @@ function Home() {
           marginTop: "40px"
         }}>
 
-          {[
-            { icon: "👕", name: "Clothing" },
-            { icon: "📱", name: "Electronics" },
-            { icon: "📚", name: "Books" },
-            { icon: "🪑", name: "Furniture" },
-            { icon: "🏠", name: "Home Essentials" },
-            { icon: "🎁", name: "Others" }
-          ].map((item, index) => (
-            <div key={index} style={{
-              padding: "30px 15px",
-              backgroundColor: "#f3f8f3",
-              borderRadius: "15px",
-              transition: "0.3s"
-            }}>
+          {t([
+          { icon: "👕", name: "Clothing" },
+          { icon: "📱", name: "Electronics" },
+          { icon: "📚", name: "Books" },
+          { icon: "🪑", name: "Furniture" },
+          { icon: "🏠", name: "Home Essentials" },
+          { icon: "🎁", name: "Others" }].
+          map((item, index) =>
+          <div key={index} style={{
+            padding: "30px 15px",
+            backgroundColor: "#f3f8f3",
+            borderRadius: "15px",
+            transition: "0.3s"
+          }}>
               <div style={{ fontSize: "45px" }}>
-                {item.icon}
+                {t(item.icon)}
               </div>
 
               <h3 style={{ color: "#294b36" }}>
-                {item.name}
+                {t(item.name)}
               </h3>
             </div>
           ))}
@@ -301,22 +302,22 @@ function Home() {
           color: "#218c58",
           fontWeight: "bold",
           letterSpacing: "2px"
-        }}>
-          SIMPLE PROCESS
+        }}>{t("SIMPLE PROCESS")}
+
         </p>
 
         <h2 style={{
           fontSize: "36px",
           color: "#203b2c"
-        }}>
-          How ReVive AI Works
+        }}>{t("How ReVive AI Works")}
+
         </h2>
 
         <p style={{
           color: "#68776c",
           fontSize: "17px"
-        }}>
-          Give your unwanted items a meaningful second life in three steps.
+        }}>{t("Give your unwanted items a meaningful second life in three steps.")}
+
         </p>
 
         <div style={{
@@ -326,42 +327,42 @@ function Home() {
           marginTop: "45px"
         }}>
 
-          {[
-            {
-              icon: "📸",
-              title: "1. Upload Your Item",
-              desc: "Upload a picture and basic details of the item you no longer need."
-            },
-            {
-              icon: "🤖",
-              title: "2. AI Analysis",
-              desc: "Let AI help identify your item and explore suitable reuse possibilities."
-            },
-            {
-              icon: "♻️",
-              title: "3. Revive Its Value",
-              desc: "Discover opportunities to reuse, exchange, donate or recycle."
-            }
-          ].map((step, index) => (
-            <div key={index} style={{
-              padding: "35px 22px",
-              backgroundColor: "white",
-              borderRadius: "15px",
-              boxShadow: "0 4px 15px rgba(0,0,0,0.04)"
-            }}>
+          {t([
+          {
+            icon: "📸",
+            title: "1. Upload Your Item",
+            desc: "Upload a picture and basic details of the item you no longer need."
+          },
+          {
+            icon: "🤖",
+            title: "2. AI Analysis",
+            desc: "Let AI help identify your item and explore suitable reuse possibilities."
+          },
+          {
+            icon: "♻️",
+            title: "3. Revive Its Value",
+            desc: "Discover opportunities to reuse, exchange, donate or recycle."
+          }].
+          map((step, index) =>
+          <div key={index} style={{
+            padding: "35px 22px",
+            backgroundColor: "white",
+            borderRadius: "15px",
+            boxShadow: "0 4px 15px rgba(0,0,0,0.04)"
+          }}>
               <div style={{ fontSize: "45px" }}>
-                {step.icon}
+                {t(step.icon)}
               </div>
 
               <h3 style={{ color: "#218c58" }}>
-                {step.title}
+                {t(step.title)}
               </h3>
 
               <p style={{
-                color: "#68776c",
-                lineHeight: "1.7"
-              }}>
-                {step.desc}
+              color: "#68776c",
+              lineHeight: "1.7"
+            }}>
+                {t(step.desc)}
               </p>
             </div>
           ))}
@@ -386,15 +387,15 @@ function Home() {
           color: "#218c58",
           fontWeight: "bold",
           letterSpacing: "2px"
-        }}>
-          ABOUT OUR MISSION
+        }}>{t("ABOUT OUR MISSION")}
+
         </p>
 
         <h2 style={{
           fontSize: "36px",
           color: "#203b2c"
-        }}>
-          A Smarter Way to Reduce Waste
+        }}>{t("A Smarter Way to Reduce Waste")}
+
         </h2>
 
         <p style={{
@@ -403,12 +404,12 @@ function Home() {
           color: "#68776c",
           fontSize: "17px",
           lineHeight: "1.9"
-        }}>
-          ReVive AI is designed to transform the way people think
-          about unwanted items. By combining artificial intelligence
-          with sustainable practices, we aim to encourage reuse,
-          responsible recycling and a circular economy.
-          Every item deserves a second chance!
+        }}>{t("ReVive AI is designed to transform the way people think about unwanted items. By combining artificial intelligence with sustainable practices, we aim to encourage reuse, responsible recycling and a circular economy. Every item deserves a second chance!")}
+
+
+
+
+
         </p>
 
       </section>
@@ -420,15 +421,15 @@ function Home() {
         backgroundColor: "#eaf5ec",
         width: "100%"
       }}>
-        <h2 style={{ color: "#218c58" }}>
-          Small Actions. Big Impact.
+        <h2 style={{ color: "#218c58" }}>{t("Small Actions. Big Impact.")}
+
         </h2>
-        <p style={{ color: "#68776c" }}>
-          Reuse more. Waste less. Revive the future.
+        <p style={{ color: "#68776c" }}>{t("Reuse more. Waste less. Revive the future.")}
+
         </p>
       </section>
 
-      {/* Footer */}
+      </main>{/* Footer */}
       <footer style={{
         backgroundColor: "#203b2c",
         color: "white",
@@ -443,37 +444,37 @@ function Home() {
         }}>
 
           <div>
-            <h2 style={{ color: "#65d69a" }}>
-              ReVive AI ♻
+            <h2 style={{ color: "#65d69a" }}>{t("ReVive AI ♻")}
+
             </h2>
 
             <p style={{
               color: "#d1dfd5",
               lineHeight: "1.8"
-            }}>
-              Give your unwanted items a second life.
-              Together, let's build a sustainable future.
+            }}>{t("Give your unwanted items a second life. Together, let's build a sustainable future.")}
+
+
             </p>
           </div>
 
           <div>
-            <h3>Quick Links</h3>
-            <p><a href="#top" style={footerLinkStyle}>Home</a></p>
-            <p><a href="#explore" style={footerLinkStyle}>Explore</a></p>
-            <p><a href="#how-it-works" style={footerLinkStyle}>How It Works</a></p>
-            <p><a href="#about" style={footerLinkStyle}>About Us</a></p>
-            <p><a href="/dashboard" style={footerLinkStyle}>Dashboard Demo</a></p>
+            <h3>{t("Quick Links")}</h3>
+            <p><a href="#top" style={footerLinkStyle}>{t("Home")}</a></p>
+            <p><a href="#explore" style={footerLinkStyle}>{t("Explore")}</a></p>
+            <p><a href="#how-it-works" style={footerLinkStyle}>{t("How It Works")}</a></p>
+            <p><a href="#about" style={footerLinkStyle}>{t("About Us")}</a></p>
+            <p><a href="/dashboard" style={footerLinkStyle}>{t("Dashboard Demo")}</a></p>
           </div>
 
           <div>
-            <h3>Our Mission</h3>
+            <h3>{t("Our Mission")}</h3>
 
             <p style={{
               color: "#d1dfd5",
               lineHeight: "1.8"
-            }}>
-              Reduce waste, encourage reuse and
-              promote responsible recycling through AI.
+            }}>{t("Reduce waste, encourage reuse and promote responsible recycling through AI.")}
+
+
             </p>
           </div>
 
@@ -485,16 +486,16 @@ function Home() {
           paddingTop: "20px",
           textAlign: "center",
           color: "#d1dfd5"
-        }}>
-          © 2026 ReVive AI. All rights reserved.
+        }}>{t("© 2026 ReVive AI. All rights reserved.")}
 
-          <p>Reuse More. Waste Less. Revive the Future. 🌱</p>
+
+          <p>{t("Reuse More. Waste Less. Revive the Future. 🌱")}</p>
         </div>
 
       </footer>
 
-    </div>  
-  );
+    </div>);
+
 }
 
 export default Home;

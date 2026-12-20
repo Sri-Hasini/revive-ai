@@ -1,63 +1,12 @@
-
-from fastapi import APIRouter, HTTPException, Query
-
-from backend.services.organization_service import (
-    find_nearby_organizations
-)
-
-router = APIRouter()
-
-
-@router.get("/organizations/nearby")
-def get_nearby_organizations(
-    lat: float = Query(..., ge=-90, le=90),
-    lon: float = Query(..., ge=-180, le=180),
-    type: str = Query(..., alias="type"),
-    radius: int = Query(5000, ge=100, le=50000)
-):
-    allowed_types = [
-        "recycle",
-        "e_waste",
-        "donate",
-        "repair"
-    ]
-
-    if type not in allowed_types:
-        raise HTTPException(
-            status_code=400,
-            detail={
-                "message": "Invalid organization type.",
-                "allowed_types": allowed_types
-            }
-        )
-
+from fastapi import APIRouter,HTTPException,Query
+from backend.services.organization_service import find_nearby_organizations
+router=APIRouter()
+@router.get('/organizations/nearby')
+def nearby(lat:float=Query(...,ge=-90,le=90),lon:float=Query(...,ge=-180,le=180),
+           type:str=Query('all'),radius:int=Query(10000,ge=500,le=100000),category:str=''):
+    if type not in ('all','repair','donate','recycle','e_waste'):raise HTTPException(422,'Invalid organization type.')
     try:
-        organizations = find_nearby_organizations(
-            lat=lat,
-            lon=lon,
-            organization_type=type,
-            radius=radius
-        )
-
-        if not organizations:
-            return {
-                "message": (
-                    "No organizations found nearby. "
-                    "Try increasing the search radius "
-                    "or searching in another location manually."
-                ),
-                "count": 0,
-                "organizations": []
-            }
-
-        return {
-            "message": "Nearby organizations retrieved successfully",
-            "count": len(organizations),
-            "organizations": organizations
-        }
-
-    except RuntimeError as error:
-        raise HTTPException(
-            status_code=502,
-            detail=str(error)
-        )
+        results=find_nearby_organizations(lat,lon,type,radius,category)
+    except RuntimeError as exc:raise HTTPException(502,str(exc))
+    return {'count':len(results),'organizations':results,'coverage_note':
+      'Live OSM data, not a verified partner network. Check organization suitability independently. The map can contain fewer than 30 locations in some areas.'}
