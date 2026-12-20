@@ -12,7 +12,7 @@ class Registration(BaseModel):
 
 class Login(BaseModel):
     email: EmailStr
-    password: str
+    password: str = Field(min_length=1, max_length=128)
 
 @router.post('/register',status_code=201)
 def register(data: Registration):

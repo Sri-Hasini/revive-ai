@@ -17,7 +17,7 @@ def main():
         print('Installing Python backend dependencies (internet required)…')
         cmd([sys.executable,'-m','pip','install','-r',str(ROOT/'backend'/'requirements.txt')])
     # On first run install matching frontend package lock dependencies.
-    if not (ROOT/'frontend'/'node_modules'/'vite').exists():
+    if not (ROOT/'frontend'/'node_modules'/'vite').exists() or not (ROOT/'frontend'/'node_modules'/'espeak-ng'/'dist'/'espeak-ng.wasm').exists():
         print('Installing React dependencies (internet required)…')
         cmd(['npm.cmd' if os.name == 'nt' else 'npm', 'ci'], cwd=ROOT/'frontend')
     cmd([sys.executable,'-m','backend.seed_demo'])

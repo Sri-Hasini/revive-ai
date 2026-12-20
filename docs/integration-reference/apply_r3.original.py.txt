@@ -1,0 +1,66 @@
+"""Apply R3 additions to the existing project. Run from extracted patch folder."""
+import argparse
+from pathlib import Path
+import shutil
+import tempfile
+
+parser=argparse.ArgumentParser()
+parser.add_argument("project", nargs="?", default=".", help="Path to project root containing start.py")
+args=parser.parse_args()
+root=Path(args.project).expanduser().resolve()
+payload=Path(__file__).resolve().parent/"payload"
+
+def modify(path, changes):
+    p=root/path
+    if not p.is_file():
+        raise SystemExit(f"Cannot find {p}. Use your R1/R2 project root.")
+    original=p.read_text(encoding="utf-8")
+    s=original
+    for old,new,marker in changes:
+        if marker in s:
+            continue
+        if s.count(old)!=1:
+            raise SystemExit(f"Your {path} differs from the checked GitHub branch. No edits made. Ask for a version-specific patch.")
+        s=s.replace(old,new,1)
+    return p,original,s
+
+schema="""CREATE TABLE IF NOT EXISTS impact_details (
+ source TEXT NOT NULL CHECK(source IN ('item','pickup')),
+ source_id INTEGER NOT NULL,
+ user_id INTEGER NOT NULL REFERENCES users(id),
+ weight_kg REAL NOT NULL CHECK(weight_kg > 0 AND weight_kg <= 1000),
+ material TEXT NOT NULL,
+ co2_kg REAL,
+ factor REAL,
+ recorded_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ PRIMARY KEY(source,source_id)
+);
+"""
+menu_anchor="const BASIC_MENU=[{name:'Dashboard',icon:'🏠'},"
+menu_new=menu_anchor+"{name:'My Impact',icon:'🌱'},{name:'Leaderboard',icon:'🏆'},{name:'Monthly Reports',icon:'📊'},"
+view_anchor=":active==='My Profile'?"
+view_new=":['My Impact','Leaderboard','Monthly Reports'].includes(active)?<div className=\"dashboard-content\">{user?.role==='user'?<ImpactPanel key={active} view={active}/>:<div className=\"phase-panel\">Please <Link to=\"/login\">log in as a household user</Link> to access impact records.</div>}</div>\n     "+view_anchor
+
+edits=[
+    modify("backend/db.py",[("CREATE TABLE IF NOT EXISTS audit (",schema+"CREATE TABLE IF NOT EXISTS audit (","CREATE TABLE IF NOT EXISTS impact_details (")]),
+    modify("backend/main.py",[("from backend.routes import ai","from backend.routes import impact\nfrom backend.routes import ai","from backend.routes import impact"),("app.include_router(media.router)","app.include_router(media.router)\napp.include_router(impact.router)","app.include_router(impact.router)")]),
+    modify("frontend/src/pages/Dashboard.jsx",[("import ReviveWorkbench","import ImpactPanel from '../components/ImpactPanel';\nimport ReviveWorkbench","import ImpactPanel from"),(menu_anchor,menu_new,"{name:'My Impact',icon:'🌱'}"),(view_anchor,view_new,"<ImpactPanel key={active}")]),
+]
+new_files=[]
+for src in payload.rglob("*"):
+    if src.is_file():
+        rel=src.relative_to(payload); target=root/rel
+        if target.exists() and target.read_bytes()!=src.read_bytes():
+            raise SystemExit(f"Existing file {target} has different content. No edits made; back it up and resolve manually.")
+        new_files.append((src,target))
+backup=Path(tempfile.mkdtemp(prefix="revive-r3-backup-",dir=root.parent))
+for p,original,updated in edits:
+    if original != updated:
+        dst=backup/p.relative_to(root);dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,dst)
+        p.write_text(updated,encoding="utf-8")
+for src,target in new_files:
+    if not target.exists():
+        target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,target)
+print("R3 integrated into:", root)
+print("Original edited files backed up here:",backup)
+print("Next: open the project root in VS Code and run py start.py")

@@ -14,13 +14,14 @@ class ListingCreate(BaseModel):
     condition:Literal['excellent','good','fair']
     price:float=Field(ge=0,le=1_000_000)
     description:str=Field(min_length=5,max_length=1500)
-    specs:dict[str,str]={}
+    specs:dict[str,str]=Field(default_factory=dict,max_length=30)
     general_area:str=Field(min_length=2,max_length=120)
     image_url:str | None=None
 
 @router.post('/listings',status_code=201)
 def add_listing(data:ListingCreate,user=Depends(require_role('user','admin'))):
     if data.category not in CATEGORIES:raise HTTPException(422,'Invalid category.')
+    if any(len(k)>60 or len(v)>200 for k,v in data.specs.items()):raise HTTPException(422,'Listing specifications are too long.')
     if data.image_url and (not data.image_url.startswith('/uploads/') or '..' in data.image_url):
         raise HTTPException(422,'Invalid uploaded photo URL.')
     with connection() as db:

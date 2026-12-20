@@ -45,13 +45,13 @@ def request_pickup(data:PickupCreate,user=Depends(require_role('user','admin')))
 @router.get('/mine')
 def mine(user=Depends(current_user)):
     with connection() as db:
-        rows=db.execute('SELECT * FROM pickups WHERE user_id=? ORDER BY id DESC',(user['id'],)).fetchall()
+        rows=db.execute('''SELECT id,item_name,category,action,organization_name,organization_source,status,area,requested_at,accepted_at,completed_at,note FROM pickups WHERE user_id=? ORDER BY id DESC''',(user['id'],)).fetchall()
     return {'pickups':[dict(r) for r in rows]}
 
 @router.get('/inbox')
 def inbox(user=Depends(require_role('organisation','admin'))):
     with connection() as db:
-        rows=db.execute('SELECT * FROM pickups WHERE organisation_user_id=? ORDER BY id DESC' if user['role']=='organisation' else 'SELECT * FROM pickups ORDER BY id DESC',
+        rows=db.execute('''SELECT id,item_name,category,action,organization_name,status,area,requested_at,accepted_at,completed_at FROM pickups WHERE organisation_user_id=? ORDER BY id DESC''' if user['role']=='organisation' else '''SELECT id,item_name,category,action,organization_name,status,area,requested_at,accepted_at,completed_at FROM pickups ORDER BY id DESC''',
                         (user['id'],) if user['role']=='organisation' else ()).fetchall()
     return {'pickups':[dict(r) for r in rows]}
 

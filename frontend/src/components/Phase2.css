@@ -46,3 +46,37 @@
 .phase-card .phase-button,.phase-card .phase-secondary{margin:8px 0 0;}
 @media(max-width:950px){.phase-action-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
 @media(max-width:650px){.phase-grid,.phase-list {grid-template-columns:1fr;}.phase-action-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.phase-panel{padding:16px;}.phase-map{height:300px;}.phase-head{display:block;}.phase-title h2{font-size:18px;}}
+
+/* Map restoration from the R1–R4 version; all R1–R5 styling retained. */
+.revive-map-intro{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;background:#f0f9f2;border:1px solid #d0e7d6;border-radius:10px;padding:13px 16px;margin:15px 0 10px;font-size:13px;color:#446b4e}
+.revive-map-intro strong{color:#116b3e;font-size:15px}
+.revive-results-map{height:410px}
+.revive-pin-wrapper{border:0!important;background:transparent!important}
+.revive-numbered-pin{display:flex;justify-content:center;align-items:center;color:white;font-size:14px;font-weight:800;background:#19874c;border:3px solid white;border-radius:50% 50% 50% 10%;width:34px;height:34px;transform:rotate(-45deg);box-shadow:0 2px 7px #0004}
+.revive-numbered-pin::first-letter{transform:rotate(45deg)}
+.revive-numbered-pin.active{background:#ef7a36;box-shadow:0 0 0 4px #f4d0b5}
+.revive-results-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:22px 0 12px}
+.revive-results-toolbar h3{margin:0;color:#224f34}
+.revive-results-toolbar p{font-size:13px;color:#698073;margin:5px 0}
+.revive-strong-filter{display:flex!important;align-items:center;flex-direction:row!important;gap:7px!important;margin:0!important;font-size:12px!important}
+.revive-strong-filter input{width:16px;height:16px;accent-color:#19874c}
+.revive-source-warning{font-size:12px;color:#82581e;background:#fff9e9;border:1px solid #f4e2b9;padding:11px;border-radius:9px;margin:12px 0;overflow-wrap:anywhere}
+.revive-no-results{padding:15px;background:#f6faf7;border:1px dashed #a7c9b0;border-radius:12px;font-size:13px;color:#3e6248}
+.revive-no-results p{margin-bottom:0;line-height:1.6}
+.revive-place-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+.revive-place-card{border:1px solid #dceadf;background:#fff;border-radius:12px;min-width:0;overflow:hidden;box-shadow:0 2px 8px #0f4b2510}
+.revive-place-card.selected{border:2px solid #19874c;background:#f2fbf4}
+.revive-place-main{width:100%;display:flex;align-items:flex-start;gap:11px;cursor:pointer;background:transparent;border:0;text-align:left;padding:14px 14px 9px;color:inherit;font:inherit}
+.revive-place-index{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#19874c;color:#fff;font-size:12px;font-weight:800;flex-shrink:0}
+.revive-place-copy{display:flex;flex-direction:column;gap:5px;min-width:0}.revive-place-copy strong{font-size:14px;color:#204d31}.revive-place-copy small{font-size:12px;color:#64796a;overflow-wrap:anywhere;line-height:1.4}
+.revive-place-links{padding:8px 12px 12px;border-top:1px solid #e7f0e8;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:12px}
+.revive-place-links a{color:#11834a;text-decoration:underline}.revive-place-links span{font-size:11px;color:#5c735e;border-radius:999px;background:#e8f6ee;padding:3px 7px}
+.revive-maps-fallback{display:inline-flex;color:#147a46;font-size:13px;font-weight:700;line-height:1.45;margin:8px 0}
+.revive-popup p{font-size:12px;line-height:1.4;margin:8px 0}.revive-popup a{color:#107e46}.revive-popup button{background:#19874c;border:0;color:white;border-radius:7px;padding:7px 10px;cursor:pointer}
+@media(max-width:730px){.revive-place-list{grid-template-columns:1fr}.revive-results-map{height:330px}}
+/* Keep the number upright for accessibility/readability. */
+.revive-numbered-pin {border-radius:50%;transform:none;}
+.revive-numbered-pin::first-letter {transform:none;}
+
+.revive-user-pin{display:grid;place-items:center;width:42px;height:42px;border:4px solid #fff;border-radius:50%;background:#237ae4;box-shadow:0 1px 8px #0004;color:#fff;font-size:9px;font-weight:900;letter-spacing:.3px}
+.revive-you-wrapper{background:transparent;border:none}

@@ -1,10 +1,12 @@
-# ReVive AI — HackWithAditya Phase 2 (R1 + R2 implementation)
+# ReVive AI — HackWithAditya Phase 2 (R1–R5 integrated)
 
 **Iron Minds · HWA26-D8NH · Based directly on the team's uploaded Round-1 `main` ZIP.**
 
 Original project source: https://github.com/Sri-Hasini/revive-ai  
 Round-1 frontend: https://revive-ai-round1.vercel.app/  
 Note: **The old Vercel deployment will not automatically run this upgraded backend.** Run both modules locally with the instructions below before deploying them.
+
+**Map restoration:** This merged build restores the older numbered shop pins, blue YOUR-LOCATION marker, selectable cards and directions while keeping R1–R5 code. See `MAP-MERGE-README.md` for testing and API requirements.
 
 ## What this build provides
 
@@ -19,7 +21,9 @@ Note: **The old Vercel deployment will not automatically run this upgraded backe
 - Live **OpenStreetMap/Overpass** organizations plotted on Leaflet with individual OSM source links. Searches depend on real OSM coverage and network access. OSM categories do not guarantee that locations accept a particular item.
 - User requests pickup; organization role accepts/completes requests in **explicit fictional demo-partner mode**. External OSM requests are saved locally but **not sent** to those organizations. Completed donation gets a generated **PDF receipt** (sandbox, not a tax receipt).
 - A sandbox **resale listing** with product-specific attribute fields, asking price, city, image upload, searchable browse, in-app enquiries and seller inbox. **No payments or real-money transfers**.
-- Persistent user registration and login, PBKDF2-hashed passwords, opaque 12-hour bearer sessions, server-side access control for R1/R2 actions; roles `user`, `organisation`, `admin`. This is foundational security, **not full R4 certification**.
+- R3 household impact dashboard: confirmed reuse and completed pickups earn points; material-specific CO₂e and waste estimates; badges, anonymized community leaderboard, monthly PDF reports and documented assumptions.
+- R4 role-based access: user, organisation and admin roles; PBKDF2 password hashing; opaque 12-hour sessions; endpoint role checks; login/registration and API rate limits; admin-only audit history; and reduced internal fields in the organisation pickup inbox.
+- R5 English, Telugu and Hindi interface, selected-locale recommendation speech, first-run five-step guide with replay, mobile and accessibility fixes.
 - Automated backend tests and real-data evidence scripts.
 
 ## One-command local setup (Windows / VS Code)
@@ -95,10 +99,32 @@ Frontend API environment variable is `VITE_API_BASE_URL=http://127.0.0.1:8000` (
 | R2 request + organization acceptance | **Functional for fictional sandbox organization** | Onboard any real organizations before calling it a live real-world partnership. |
 | R2 completed-donation PDF | **Implemented + backend-tested** | Demonstrate PDF download in browser. |
 | R2 ≥80% of test pickups accepted within 2 h | **Simulated API test script supplied** | Run, retain CSV, label as simulation; does not prove real partner responsiveness. |
-| R3 impact and rewards | **Not complete** | Later MC-3. |
-| R4 full protection/rate limiting/audit dashboard | **Partial foundation** | Add endpoint rate limits, full audit interface and security tests at MC-3. |
-| R5 accessibility/multilingual | **Not complete** | Later MC-4. |
+| R3 impact and rewards | **Integrated: per-record waste/CO₂e estimates, completion-based points, leaderboard, monthly PDF** | Demonstrate reuse confirmation and partner completion; estimates and partner events are illustrative/simulated. See [methodology](R3_IMPACT_METHOD.md). |
+| R4 roles, validation, rate limiting, password hashing, secrets and audit API | **Integrated; backend regression tests included** | Demonstrate role denials, trigger 429, and open the admin audit endpoint. In-process rate limits are for a single-process demo; use Redis-backed limits and production session controls before public deployment. |
+| R5 accessibility/multilingual | **Implemented in the household UI:** language switch, speech, 360px responsive layout, replayable five-step onboarding | See [R5 guide and test evidence](R5_DEMO.md). Telugu uses bundled Indian Telugu neural audio for key messages, with an offline TTS fallback; English and Hindi use browser/OS voices. See [clear Telugu voice upgrade](TELUGU_VOICE_UPGRADE.md). |
 | NFR latency <3 seconds, 60% coverage, E2E | **Tests and latency script included** | Benchmark actual Gemini latency; meet full coverage and frontend E2E by MC-4. |
+
+### MC-3 R3 impact and rewards demonstration
+
+1. Log in as a household user. Open **Smart Revive**, enter or identify an item, choose REUSE and save the item.
+2. Open **My Impact**, confirm the reuse, enter the approximate mass and material. View CO₂e, waste diverted, and 30 points; incomplete or duplicate confirmations do not give extra points.
+3. Request a simulated DONATE/REPAIR/RECYCLE pickup. Sign in as the demo organization, accept and complete it, then return to the household. Points appear automatically (40/50/20 respectively). Record the approximate mass and material to add environmental estimates.
+4. Open **Leaderboard** for community rankings and badges, then **Monthly Reports** to choose a month and download a personal PDF.
+5. R3 confirmations are authenticated, owner-checked, transactionally unique, rate-limited, and audited by the shared R4 mechanism. Read [R3_IMPACT_METHOD.md](R3_IMPACT_METHOD.md) for source factors and limitations. No real-world offset or monetary reward is promised.
+
+### MC-4 R5 household accessibility demonstration
+
+See [R5_DEMO.md](R5_DEMO.md) for the full walkthrough, testing methodology, results and limitations.
+
+### R4 security demonstration
+
+1. Log in as `user@example.com` and open `http://127.0.0.1:8000/docs`. Try `GET /api/pickups/inbox` or `GET /api/admin/audit` with the household token: the API returns **403**.
+2. Log in as `partner@example.com`. The organization can open its pickup inbox and update only pickups assigned to its account; it cannot access the admin audit endpoint.
+3. Log in as `admin@example.com`. Open `GET /api/admin/audit`; the response shows actor, role, timestamp, action and target.
+4. Trigger the rate limit by sending more than **8 login requests in 60 seconds** from the same client IP to `POST /api/auth/login`. The next request returns **429** and a `Retry-After` header.
+5. Critical actions such as registration, login/logout, item save, pickup request/status changes, resale listing/enquiry/closure and media upload create audit rows. Password hashes and bearer tokens are never returned by the audit endpoint.
+
+The included limiter is in-memory and suitable for the single-process local demo only. A multi-worker or public deployment needs a shared Redis-backed limiter, HTTPS, secure cookie/session handling, and production secret management.
 
 ### Evidence commands
 
@@ -126,7 +152,10 @@ See [ARCHITECTURE.md](ARCHITECTURE.md). Main folders:
 - `backend/services/organization_service.py` – actual OSM locations with attribution.
 - `backend/routes/` – auth, items, AI, decisions, organizations, pickups, marketplace, media.
 - `backend/db.py`, `backend/security.py`, `backend/seed_demo.py` – local accounts and persistence.
-- `tests/test_phase2.py` – request/role/receipt/resale tests.
+- `backend/routes/impact.py` and `backend/services/impact.py` – R3 lifecycle rewards, estimates, reporting.
+- `frontend/src/components/ImpactPanel.jsx` – R3 impact, leaderboard, reports.
+- `backend/rate_limit.py` and `backend/routes/admin.py` – rate limits and admin-only audit trail.
+- `tests/test_phase2.py`, `tests/test_r3.py`, `tests/test_integration.py` – original feature tests and merged R3/R4 checks.
 
 ## Important limitations & safe use
 
@@ -138,4 +167,4 @@ See [ARCHITECTURE.md](ARCHITECTURE.md). Main folders:
 
 ## Team credit
 
-This Phase-2 source reuses the team-owned Round-1 React layout and existing Python FastAPI, rule-based recommender and OSM modules, with integrated R1/R2 extensions. Each team member should review and be able to explain the code they present, as required by the HackWithAditya rules.
+This Phase-2 source reuses the team-owned Round-1 React layout and existing Python FastAPI, rule-based recommender and OSM modules, with integrated R1–R5 extensions. Each team member should review and be able to explain the code they present, as required by the HackWithAditya rules.

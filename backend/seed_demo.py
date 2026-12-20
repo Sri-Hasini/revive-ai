@@ -1,5 +1,8 @@
 """Explicitly seed fictional accounts for a sandbox hackathon demonstration."""
 import os
+from pathlib import Path
+from dotenv import load_dotenv
+load_dotenv(Path(__file__).resolve().parents[1] / '.env')
 from backend.db import initialize, connection
 from backend.security import hash_password
 

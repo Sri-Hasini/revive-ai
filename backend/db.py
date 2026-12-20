@@ -48,6 +48,17 @@ CREATE TABLE IF NOT EXISTS pickups (
  requested_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, accepted_at TEXT, completed_at TEXT,
  note TEXT NOT NULL DEFAULT ''
 );
+CREATE TABLE IF NOT EXISTS impact_details (
+ source TEXT NOT NULL CHECK(source IN ('item','pickup')),
+ source_id INTEGER NOT NULL,
+ user_id INTEGER NOT NULL REFERENCES users(id),
+ weight_kg REAL NOT NULL CHECK(weight_kg > 0 AND weight_kg <= 1000),
+ material TEXT NOT NULL,
+ co2_kg REAL,
+ factor REAL,
+ recorded_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ PRIMARY KEY(source,source_id)
+);
 CREATE TABLE IF NOT EXISTS audit (
  id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER REFERENCES users(id),
  action TEXT NOT NULL, target TEXT NOT NULL,

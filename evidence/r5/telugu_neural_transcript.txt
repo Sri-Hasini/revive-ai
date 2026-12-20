@@ -1,0 +1,5 @@
+Guide: neural WAV playback 6.721587
+Test button: neural WAV playback 8.845624
+Repeat: playback restarted 0.117636
+Forced asset failure: eSpeak backup decoded and played 12.209932
+Production Telugu voice, replay, stop and offline fallback: PASS

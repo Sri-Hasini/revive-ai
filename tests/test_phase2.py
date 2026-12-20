@@ -5,10 +5,12 @@ from fastapi.testclient import TestClient
 from backend.db import initialize,connection
 from backend.security import hash_password
 from backend.main import app
+from backend.rate_limit import reset_rate_limits_for_tests
 from backend.services.phase2_recommender import evaluate
 
 @pytest.fixture
 def client(tmp_path,monkeypatch):
+    reset_rate_limits_for_tests()
     monkeypatch.setenv('REVIVE_DB_PATH',str(tmp_path/'test.sqlite3'))
     with TestClient(app) as c:yield c
 
@@ -25,7 +27,7 @@ def org(client):
     return {'Authorization':'Bearer '+response.json()['access_token']}
 
 def test_heartbeat(client):
-    r=client.get('/api/health'); assert r.status_code==200 and r.json()['phase']=='R1/R2'
+    r=client.get('/api/health'); assert r.status_code==200 and r.json()['phase']=='R1/R2/R3/R4/R5'
 
 def test_dynamic_questions(client):
     q=client.get('/api/decisions/categories').json()['questions']
@@ -83,3 +85,48 @@ def test_image_rejects_nonimage(client):
     r=client.post('/api/ai/analyze',data={'category':'Electronics','mode':'single'},files={'file':('bad.png',b'not a real png','image/png')})
     assert r.status_code==400
 
+
+
+def admin(client):
+    with connection() as db:
+        db.execute('INSERT INTO users(name,email,password_hash,role) VALUES(?,?,?,?)',('Demo Admin','admin@example.com',hash_password('AdminPass123!'),'admin'))
+    response=client.post('/api/auth/login',json={'email':'admin@example.com','password':'AdminPass123!'})
+    assert response.status_code==200,response.text
+    return {'Authorization':'Bearer '+response.json()['access_token']}
+
+
+def test_r4_admin_audit_is_role_protected(client):
+    u=user(client)
+    assert client.get('/api/admin/audit',headers=u).status_code==403
+    assert client.get('/api/admin/audit').status_code==401
+    assert client.post('/api/items',headers=u,json={
+        'name':'Old phone','category':'Electronics','condition':'good',
+        'selected_action':'REPAIR','answers':{'working':'yes'}
+    }).status_code==201
+    a=admin(client)
+    response=client.get('/api/admin/audit',headers=a)
+    assert response.status_code==200,response.text
+    actions=[entry['action'] for entry in response.json()['audit']]
+    assert 'register' in actions and 'save_item' in actions
+    assert 'password_hash' not in response.text and 'access_token' not in response.text
+
+
+def test_r4_login_rate_limit_returns_429(client):
+    payload={'email':'missing@example.com','password':'wrong-password'}
+    statuses=[client.post('/api/auth/login',json=payload).status_code for _ in range(9)]
+    assert statuses[:8]==[401]*8
+    assert statuses[8]==429
+
+
+def test_r4_organization_pickup_inbox_does_not_expose_internal_user_ids(client):
+    u=user(client)
+    partner=org(client)
+    created=client.post('/api/pickups',headers=u,json={
+        'item_name':'Desk','category':'Furniture','action':'DONATE',
+        'organization_name':'Demo Partner','demo_partner':True,'area':'Example city',
+        'note':'private household note'
+    })
+    assert created.status_code==201
+    payload=client.get('/api/pickups/inbox',headers=partner).json()['pickups'][0]
+    assert 'user_id' not in payload and 'organisation_user_id' not in payload
+    assert 'note' not in payload

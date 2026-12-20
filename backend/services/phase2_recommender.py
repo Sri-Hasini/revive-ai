@@ -51,11 +51,11 @@ def evaluate(name,category,condition='unknown',answers=None,desired_action=None,
     inferred_from_notes=''
     if not preferred and notes:
         low=notes.lower()
-        intent_rules=[('RESALE',('sell','resale','earn money','financial return','price','buyer')),
-                      ('REPAIR',('repair','fix','mend','broken')),
-                      ('DONATE',('donate','give away','charity','ngo')),
-                      ('REUSE',('reuse','repurpose','upcycle','reuse idea','planter')),
-                      ('RECYCLE',('recycle','scrap','dispose'))]
+        intent_rules=[('RESALE',('sell','resale','earn money','financial return','price','buyer','అమ్మ','విక్రయ','बेच','बिक्री')),
+                      ('REPAIR',('repair','fix','mend','broken','మరమ్మతు','मरम्मत')),
+                      ('DONATE',('donate','give away','charity','ngo','దానం','दान')),
+                      ('REUSE',('reuse','repurpose','upcycle','reuse idea','planter','పునర్వినియోగ','पुनः उपयोग','दोबारा उपयोग')),
+                      ('RECYCLE',('recycle','scrap','dispose','రీసైకిల్','రీసైక్లింగ్','पुनर्चक्रण'))]
         for label,keywords in intent_rules:
             if any(k in low for k in keywords):
                 preferred=label;inferred_from_notes=label;break

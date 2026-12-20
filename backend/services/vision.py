@@ -20,7 +20,7 @@ class IdentificationResult(BaseModel):
     objects: list[IdentifiedObject]
     notes: str = ''
 
-def identify_item(image_bytes:bytes,mime_type:str,selected_category:str='Other',image_mode:str='single')->dict:
+def identify_item(image_bytes:bytes,mime_type:str,selected_category:str='Other',image_mode:str='single',language:str='en')->dict:
     key=os.getenv('GEMINI_API_KEY','').strip()
     if not key:
         raise RuntimeError('Real photo recognition needs GEMINI_API_KEY in the root .env. You may still enter item details manually for recommendations.')
@@ -38,6 +38,8 @@ Infer visual condition conservatively: excellent, good, fair, poor, or unknown i
 Do NOT assert whether electronics work merely by looking. Do NOT invent brand, internal faults, materials or condition not observable.
 Confidence is an uncalibrated model estimate, not measured accuracy. If not identifiable, return object name 'Unclear item', category Other, condition unknown, confidence 0.
 Separate multiple visible objects, and do not blindly adopt the user's selected category when photo shows different objects.'''
+    output_language={'en':'English','te':'Telugu','hi':'Hindi'}.get(language,'English')
+    prompt += f'\nWrite item_name, description, materials and notes in {output_language}. Keep category and condition as the exact English schema enum values.'
     try:
         client=genai.Client(api_key=key)
         answer=client.models.generate_content(
